@@ -126,7 +126,7 @@ REQUIRED_PACKAGES = [
     'keras >= 3.12.0',
     'numpy >= 1.26.0',
     # Starting with 3.15, only MacOS 14 and 15 are supported.
-    'h5py >= 3.11.0, < 3.15.0',
+    'h5py >= 3.11.0, < 3.17.0',
     'ml_dtypes >= 0.5.1, < 1.0.0',
 ]
 
@@ -411,6 +411,7 @@ setup(
         'License :: OSI Approved :: Apache Software License',
         'Programming Language :: Python :: 3',
         'Programming Language :: Python :: 3.12',
+        'Programming Language :: Python :: 3.15',
         'Programming Language :: Python :: 3 :: Only',
         'Topic :: Scientific/Engineering',
         'Topic :: Scientific/Engineering :: Mathematics',

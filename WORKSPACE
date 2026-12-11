@@ -80,6 +80,7 @@ python_init_repositories(
         "3.11": "//:requirements_lock_3_11.txt",
         "3.12": "//:requirements_lock_3_12.txt",
         "3.13": "//:requirements_lock_3_13.txt",
+        "3.15": "//:requirements_lock_3_15.txt",
     },
 )
 

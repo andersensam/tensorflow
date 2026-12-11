@@ -35,6 +35,7 @@ compile_pip_requirements(
         "--allow-unsafe",
         "--build-isolation",
         "--rebuild",
+        "--find-links=https://storage.googleapis.com/axlearn-wheels/wheels.html",
         "-c $(location :nvidia_constraints)",
     ],
     generate_hashes = True,

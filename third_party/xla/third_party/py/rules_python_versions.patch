@@ -54,7 +54,7 @@ index 30929f82..df4a9a98 100644
      "3.14.0rc1": {
          "url": "20250808/cpython-{python_version}+20250808-{platform}-{build}.{ext}",
          "sha256": {
-@@ -855,6 +900,96 @@ TOOL_VERSIONS = {
+@@ -855,6 +900,141 @@ TOOL_VERSIONS = {
              "x86_64-unknown-linux-gnu-freethreaded": "python/install",
          },
      },
@@ -148,10 +148,55 @@ index 30929f82..df4a9a98 100644
 +            "x86_64-unknown-linux-gnu-freethreaded": "python/install",
 +        },
 +    },
++    "3.15.3": {
++        "url": "20261211/cpython-{python_version}+20261211-{platform}-{build}.{ext}",
++        "sha256": {
++            "aarch64-apple-darwin": "6481800a99099ac2ec9fb995eb5ac4e44fd978d810219dfcce38a44e1cf20927",
++            "aarch64-unknown-linux-gnu": "786cb313810cb278545221609c69a71f199291d39e3ffa34101d6d739fb9ac31",
++            "ppc64le-unknown-linux-gnu": "620343f3392573ebefefc98465d21236b92bae9e067f55822ae74059d598e538",
++            "riscv64-unknown-linux-gnu": "dc419954d28fdf3ba4d0c6dd235ac7aae3146b8724b14ca4f168ce79ca1c432a",
++            "s390x-unknown-linux-gnu": "d78e0e3a875c04d7ad4b7f30f12bf94492f23c945d43db0752127890388885c0",
++            "x86_64-apple-darwin": "8605476470d3fedd34330aa4f4180aed2a4202357148b50feb7827382e574c1f",
++            "x86_64-pc-windows-msvc": "4566af6eac19d795c01edaec471969b99bf765ea7a25c15927c859ea62d9ee04",
++            "aarch64-pc-windows-msvc": "7f85009dc27c2520152cfbf876c476b56f8d0bce34700cbe05863d451b968ff9",
++            "x86_64-unknown-linux-gnu": "26f40486b03841eb86fe056e5e8d264b6f54d9ce7f6159dd50f81e37b5a7684d",
++            "x86_64-unknown-linux-musl": "7b94880054f0782e43cfa894706abc096d52657900e958c58687dd5539c4ce1d",
++            "aarch64-apple-darwin-freethreaded": "ea11226d985700e4aab49492023fc904fb98a745e6415e7676f90c3a5880d4e1",
++            "aarch64-unknown-linux-gnu-freethreaded": "b1b8e6fb6abff151010fe02e8270e59c78f07d444456fe7065082bb7da30fe3d",
++            "ppc64le-unknown-linux-gnu-freethreaded": "bf2f4077a8c58700eb733c50d9b8261ed8287e1d15d531d85c5bfff1adcb238e",
++            "riscv64-unknown-linux-gnu-freethreaded": "a60b8e3ebcd0bd473647dbb8ec2d00023b4d2e5b457c88bd8f2b0af2fa33b21e",
++            "s390x-unknown-linux-gnu-freethreaded": "90cd9fe60158a464b4c30b37b380da0727353e2486ca4f73d756776b85d15a13",
++            "x86_64-apple-darwin-freethreaded": "d47f6c04e2e8b946d0908f2cf8ce5d17f32a94aa70a1aabbb4437bd49c09dbd6",
++            "x86_64-pc-windows-msvc-freethreaded": "13c65b1c83468867ef1302d79921d6a5c2924950ea61c28aabec1478d2a886f9",
++            "aarch64-pc-windows-msvc-freethreaded": "7ba58deab4ae0b8b782d47aa5bfc4a26c1d41584e9be691e431bb1fdb6d6aa01",
++            "x86_64-unknown-linux-gnu-freethreaded": "6e498c0defb54df428a088a2e85b59f6003c0eb1eb2e8ffbc1926c991471b8f2",
++        },
++        "strip_prefix": {
++            "aarch64-apple-darwin": "python",
++            "aarch64-unknown-linux-gnu": "python",
++            "ppc64le-unknown-linux-gnu": "python",
++            "s390x-unknown-linux-gnu": "python",
++            "riscv64-unknown-linux-gnu": "python",
++            "x86_64-apple-darwin": "python",
++            "x86_64-pc-windows-msvc": "python",
++            "aarch64-pc-windows-msvc": "python",
++            "x86_64-unknown-linux-gnu": "python",
++            "x86_64-unknown-linux-musl": "python",
++            "aarch64-apple-darwin-freethreaded": "python/install",
++            "aarch64-unknown-linux-gnu-freethreaded": "python/install",
++            "ppc64le-unknown-linux-gnu-freethreaded": "python/install",
++            "riscv64-unknown-linux-gnu-freethreaded": "python/install",
++            "s390x-unknown-linux-gnu-freethreaded": "python/install",
++            "x86_64-apple-darwin-freethreaded": "python/install",
++            "x86_64-pc-windows-msvc-freethreaded": "python/install",
++            "aarch64-pc-windows-msvc-freethreaded": "python/install",
++            "x86_64-unknown-linux-gnu-freethreaded": "python/install",
++        },
++    },
  }
  
  # buildifier: disable=unsorted-dict-items
-@@ -864,8 +999,8 @@ MINOR_MAPPING = {
+@@ -864,8 +1044,9 @@ MINOR_MAPPING = {
      "3.10": "3.10.18",
      "3.11": "3.11.13",
      "3.12": "3.12.11",
@@ -159,10 +204,11 @@ index 30929f82..df4a9a98 100644
 -    "3.14": "3.14.0rc1",
 +    "3.13": "3.13.11",
 +    "3.14": "3.14.2",
++    "3.15": "3.15.3",
  }
  
  def _generate_platforms():
-@@ -1045,29 +1180,25 @@ def get_release_info(platform, python_version, base_url = DEFAULT_RELEASE_BASE_U
+@@ -1045,29 +1226,25 @@ def get_release_info(platform, python_version, base_url = DEFAULT_RELEASE_BASE_U
      for u in url:
          p, _, _ = platform.partition(FREETHREADED)
  

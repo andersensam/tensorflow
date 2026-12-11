@@ -15,8 +15,12 @@
 """User-defined ExtensionType classes."""
 
 import abc
+import sys
 import typing
 import warnings
+
+if sys.version_info >= (3, 14):
+  import annotationlib  # pylint: disable=g-import-not-at-top
 
 import typing_extensions
 
@@ -196,7 +200,14 @@ class ExtensionType(
       # missing import), then the constructor will raise an exception.
       type_hints = {}
       for base in reversed(cls.__mro__):
-        type_hints.update(base.__dict__.get('__annotations__', {}))
+        if sys.version_info >= (3, 14):
+          type_hints.update(
+              annotationlib.get_annotations(
+                  base, format=annotationlib.Format.FORWARDREF
+              )
+          )
+        else:
+          type_hints.update(base.__dict__.get('__annotations__', {}))
       ok_to_cache = False
 
     fields = []
@@ -893,7 +904,12 @@ def _change_nested_mappings_to(value, new_type):
 
 def _check_field_annotations(cls):
   """Validates the field annotations for tf.ExtensionType subclass `cls`."""
-  annotations = getattr(cls, '__annotations__', {})
+  if sys.version_info >= (3, 14):
+    annotations = annotationlib.get_annotations(
+        cls, format=annotationlib.Format.FORWARDREF
+    )
+  else:
+    annotations = getattr(cls, '__annotations__', {})
 
   # Check that no fields use reserved names.
   for name, value in cls.__dict__.items():

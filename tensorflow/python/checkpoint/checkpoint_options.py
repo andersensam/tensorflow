@@ -119,9 +119,21 @@ class CheckpointOptions(object):
     self.experimental_skip_slot_variables = experimental_skip_slot_variables
 
   def __copy__(self):
-    # Only `experimental_write_callbacks` needs special treatment to Ensure that
-    # the list is deep-copied, but the callbacks are not deep-copied.
-    result = copy.copy(super())  # First invoke the non-overridden copy method.
+    # Only `experimental_write_callbacks` needs special treatment to ensure that
+    # the list is copied, while the callbacks themselves are not copied.
+    # Avoid `copy.copy(super())`, which copies the `super` object itself in
+    # Python 3.14+.
+    cls = self.__class__
+    result = cls.__new__(cls)
+    for base in cls.__mro__:
+      slots = getattr(base, "__slots__", ())
+      if isinstance(slots, str):
+        slots = (slots,)
+      for slot in slots:
+        if hasattr(self, slot):
+          setattr(result, slot, getattr(self, slot))
+    if hasattr(self, "__dict__"):
+      result.__dict__.update(self.__dict__)
     result.experimental_write_callbacks = copy.copy(
         self.experimental_write_callbacks
     )
