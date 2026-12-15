@@ -275,7 +275,9 @@ grpcio==1.86.0 \
     --hash=sha256:ff1af6568b843f50109adffaefdc3349f6cc8a105aa9eac27d2dfc7901569919
     # via -r ci/official/requirements_updater/requirements.in
 h5py==3.16.0 \
-    --hash=sha256:0e442079dddad72dbeaa101e8c98110f725b2f4536ec3bf5baf6f692f5c2dda3
+    --hash=sha256:5135d9f68e69ee7f535960a0bdb848a530b2dbdb15db35bf7ac818b0b653dcac \
+    --hash=sha256:d9a1c573662d398852c1f65b759792354a9080a3490513c33c3c2657a1d4f777 \
+    --hash=sha256:ddcb358c82ff10f249e80691ef2da7a10daaf04888f4cd8356cba89138ccb04d
     # via
     #   -r ci/official/requirements_updater/requirements.in
     #   keras
