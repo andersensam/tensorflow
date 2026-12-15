@@ -13,7 +13,7 @@
 # limitations under the License.
 # ==============================================================================
 
-load("@python_version_repo//:py_version.bzl", "REQUIREMENTS")
+load("@python_version_repo//:py_version.bzl", "REQUIREMENTS", "WHEELS_INDEX_URL")
 load("@rules_python//python:pip.bzl", "compile_pip_requirements")
 
 # TODO(ybaturina): Remove once TF is migrated to CUDA 12.9.
@@ -35,7 +35,7 @@ compile_pip_requirements(
         "--allow-unsafe",
         "--build-isolation",
         "--rebuild",
-        "--find-links=https://storage.googleapis.com/axlearn-wheels/wheels.html",
+        "--find-links=" + WHEELS_INDEX_URL,
         "-c $(location :nvidia_constraints)",
     ],
     generate_hashes = True,

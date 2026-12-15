@@ -20,6 +20,12 @@ def _python_repository_impl(ctx):
     hermetic_sha256 = ctx.os.environ.get("HERMETIC_PYTHON_SHA256", "")
     hermetic_prefix = ctx.os.environ.get("HERMETIC_PYTHON_PREFIX", "python")
     custom_requirements = ctx.os.environ.get("HERMETIC_REQUIREMENTS_LOCK", None)
+    default_wheels_index_url = (
+        "https://storage.googleapis.com/axlearn-wheels/py3.15/wheels.html"
+        if version == "3.15"
+        else "https://storage.googleapis.com/axlearn-wheels/wheels.html"
+    )
+    wheels_index_url = ctx.os.environ.get("WHEELS_INDEX_URL", "") or default_wheels_index_url
 
     if not (hermetic_url + hermetic_sha256) and (hermetic_url or hermetic_sha256):
         fail("""
@@ -94,12 +100,14 @@ Version: "{version}"
 Kind: "{py_kind}"
 Interpreter: {interpreter_type}
 Requirements_lock label: "{requirements_lock_label}"
+Wheels_index_url: "{wheels_index_url}"
 =====================================
 """.format(
             version = version,
             py_kind = py_kind,
             interpreter_type = interpreter_type,
             requirements_lock_label = requirements_with_local_wheels,
+            wheels_index_url = wheels_index_url,
         ),
     )  # buildifier: disable=print
 
@@ -118,6 +126,7 @@ MACOSX_DEPLOYMENT_TARGET = "{macos_deployment_target}"
 HERMETIC_PYTHON_URL = "{hermetic_url}"
 HERMETIC_PYTHON_SHA256 = "{hermetic_sha256}"
 HERMETIC_PYTHON_PREFIX = "{hermetic_prefix}"
+WHEELS_INDEX_URL = "{wheels_index_url}"
 """.format(
             version = version,
             py_kind = py_kind,
@@ -130,6 +139,7 @@ HERMETIC_PYTHON_PREFIX = "{hermetic_prefix}"
             hermetic_url = hermetic_url,
             hermetic_sha256 = hermetic_sha256,
             hermetic_prefix = hermetic_prefix,
+            wheels_index_url = wheels_index_url,
         ),
     )
 
@@ -267,6 +277,7 @@ python_repository = repository_rule(
         "WHEEL_COLLAB",
         "USE_PYWRAP_RULES",
         "MACOSX_DEPLOYMENT_TARGET",
+        "WHEELS_INDEX_URL",
     ],
     local = True,
 )
